@@ -66,7 +66,7 @@ fun AppContent() {
                         val app = checkNotNull(this[APPLICATION_KEY]) {
                             "APPLICATION_KEY missing from CreationExtras"
                         }
-                        val databaseId = app.getString(R.string.firestore_database_id)
+                        val databaseId  = "(default)"
                         val db = FirebaseFirestore.getInstance(databaseId)
                         SalaryViewModel(
                             repository = SalaryRepository(db),
