@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">বেতন ও ওভারটাইম</string>
-    <string name="auth_tagline">আপনার প্রতিদিনের ওভারটাইম ও বেতন হিসাবের ডিজিটাল খাতা</string>
+ <string name="default_web_client_id">placeholder</string>
+<string name="firestore_database_id">(default)</string>   <string name="auth_tagline">আপনার প্রতিদিনের ওভারটাইম ও বেতন হিসাবের ডিজিটাল খাতা</string>
     <string name="auth_feature_ot_title">দৈনিক ওভারটাইম ও ভাতা হিসাব</string>
     <string name="auth_feature_ot_desc">ওভারটাইম ঘণ্টা, আয়রন ঝুঁকি, নাইট, টিফিন, হাজিরা বোনাস ও লাঞ্চ বিল সহজে যোগ করুন।</string>
     <string name="auth_feature_pdf_title">মাসিক PDF বেতন স্লিপ</string>
