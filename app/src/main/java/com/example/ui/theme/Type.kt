@@ -7,14 +7,9 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 import com.example.R
+val HindSiliguriFontFamily = FontFamily.Default
+val PlusJakartaFontFamily = FontFamily.Default
 
-val HindSiliguriFontFamily = FontFamily(
-    Font(R.font.hind_siliguri, FontWeight.Normal)
-)
-
-val PlusJakartaFontFamily = FontFamily(
-    Font(R.font.plus_jakarta_sans, FontWeight.Normal)
-)
 
 val AppTypography = Typography(
     displaySmall = TextStyle(
