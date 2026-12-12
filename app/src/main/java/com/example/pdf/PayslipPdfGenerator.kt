@@ -41,7 +41,7 @@ object PayslipPdfGenerator {
         val outFile = File(outDir, "PaySlip_${config.monthKey}.pdf")
 
         val bengaliTypeface: Typeface = try {
-            ResourcesCompat.getFont(context, R.font.hind_siliguri) ?: Typeface.DEFAULT
+            ResourcesCompat.getFont(context,0)?: Typeface.DEFAULT
         } catch (_: Exception) {
             Typeface.DEFAULT
         }
@@ -67,7 +67,7 @@ object PayslipPdfGenerator {
                         PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
                     )
                     canvas = page.canvas
-                    y = MARGIN + 10f
+                    y = MARGIN + 1i f
                 }
 
                 y = drawEntriesSectionHeader(canvas, y, boldTypeface)
