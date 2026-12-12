@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">বেতন ও ওভারটাইম</string>
+    <string name="auth_tagline">আপনার প্রতিদিনের ওভারটাইম ও বেতন হিসাবের ডিজিটাল খাতা</string>
+    <string name="auth_feature_ot_title">দৈনিক ওভারটাইম ও ভাতা হিসাব</string>
+    <string name="auth_feature_ot_desc">ওভারটাইম ঘণ্টা, আয়রন ঝুঁকি, নাইট, টিফিন, হাজিরা বোনাস ও লাঞ্চ বিল সহজে যোগ করুন।</string>
+    <string name="auth_feature_pdf_title">মাসিক PDF বেতন স্লিপ</string>
+    <string name="auth_feature_pdf_desc">এক ক্লিকেই আপনার পুরো মাসের পে-স্লিপ PDF হিসেবে সেভ, শেয়ার বা প্রিন্ট করুন।</string>
+    <string name="auth_feature_sync_title">জিমেইল ক্লাউড ব্যাকআপ</string>
+    <string name="auth_feature_sync_desc">ফোন পরিবর্তন বা অ্যাপ রিস্টোর করলেও আপনার সব হিসাব নিরাপদ থাকবে।</string>
+    <string name="auth_loading">অ্যাকাউন্ট যাচাই হচ্ছে…</string>
+    <string name="auth_google_cta">Google দিয়ে সাইন-ইন করুন</string>
+    <string name="auth_privacy_note">আপনার সব বেতন ও ওভারটাইমের তথ্য শুধুমাত্র আপনার Google অ্যাকাউন্টেই সুরক্ষিত থাকে।</string>
+
+    <string name="tab_ledger">টেবিল</string>
+    <string name="tab_calculator">হিসাব</string>
+    <string name="tab_entries">তালিকা</string>
+    <string name="tab_payslip">পে-স্লিপ</string>
+
+    <string name="total_salary_label">মোট প্রদেয় বেতন</string>
+    <string name="basic_salary_label">মূল বেতন (টাকা)</string>
+    <string name="rates_settings_btn">রেট ও ছুটি</string>
+    <string name="save_salary_btn">সেভ</string>
+    <string name="add_entry_title">দৈনিক হিসাব যোগ করুন</string>
+    <string name="edit_entry_title">হিসাব সম্পাদনা করুন</string>
+    <string name="cancel_edit_btn">বাতিল</string>
+    <string name="add_entry_btn">হিসাব যোগ করো</string>
+    <string name="update_entry_btn">ঠিক করে সেভ করো</string>
+    <string name="clear_all_btn">এই মাসের সব এন্ট্রি মুছে ফেলো</string>
+    <string name="generate_pdf_btn">PDF বেতন স্লিপ তৈরি করুন</string>
+    <string name="save_pdf_btn">সেভ</string>
+    <string name="share_pdf_btn">শেয়ার</string>
+    <string name="print_pdf_btn">প্রিন্ট</string>
+</resources>

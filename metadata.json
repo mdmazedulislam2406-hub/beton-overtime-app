@@ -1,0 +1,6 @@
+{
+  "name": "বেতন ও ওভারটাইম",
+  "description": "মাসিক মূল বেতন, ওভারটাইম এবং বিভিন্ন ভাতা (ঝুঁকি, নাইট, টিফিন, হাজিরা বোনাস ও লাঞ্চ) হিসাব করার অ্যাপ।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

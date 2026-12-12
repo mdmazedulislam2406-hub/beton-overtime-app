@@ -1,0 +1,110 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    match /users/{userId}/monthConfigs/{monthKey} {
+      function isValidMonthConfig(d) {
+        return d.userId == request.auth.uid &&
+               d.monthKey == monthKey &&
+               d.monthKey.size() == 7 &&
+               d.baseSalary is int && d.baseSalary >= 0 &&
+               d.otRate is int && d.otRate >= 0 &&
+               d.jhukiRate is int && d.jhukiRate >= 0 &&
+               d.nightRate is int && d.nightRate >= 0 &&
+               d.tiffinRate is int && d.tiffinRate >= 0 &&
+               d.bonusRate is int && d.bonusRate >= 0 &&
+               d.lunchRate is int && d.lunchRate >= 0 &&
+               (!('offDayOfWeek' in d) || (d.offDayOfWeek is int && d.offDayOfWeek >= 0 && d.offDayOfWeek <= 7)) &&
+               (!('employeeName' in d) || (d.employeeName is string && d.employeeName.size() <= 80)) &&
+               (!('designation' in d) || (d.designation is string && d.designation.size() <= 80)) &&
+               d.createdAt is timestamp && d.createdAt <= request.time &&
+               d.updatedAt is timestamp && d.updatedAt <= request.time;
+      }
+
+      allow get, delete: if request.auth != null && request.auth.uid == userId && monthKey.size() == 7;
+      allow list: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       monthKey.size() == 7 &&
+                       request.resource.data.keys().hasAll([
+                         'userId', 'monthKey', 'baseSalary',
+                         'otRate', 'jhukiRate', 'nightRate', 'tiffinRate', 'bonusRate', 'lunchRate',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       request.resource.data.keys().hasOnly([
+                         'userId', 'monthKey', 'baseSalary', 'employeeName', 'designation', 'offDayOfWeek',
+                         'otRate', 'jhukiRate', 'nightRate', 'tiffinRate', 'bonusRate', 'lunchRate',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidMonthConfig(request.resource.data);
+
+      allow update: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       monthKey.size() == 7 &&
+                       isValidMonthConfig(request.resource.data) &&
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                         'baseSalary', 'employeeName', 'designation', 'offDayOfWeek',
+                         'otRate', 'jhukiRate', 'nightRate', 'tiffinRate', 'bonusRate', 'lunchRate',
+                         'updatedAt'
+                       ]);
+    }
+
+    match /users/{userId}/overtimeEntries/{entryId} {
+      function isValidOvertimeEntry(d) {
+        return d.userId == request.auth.uid &&
+               d.monthKey is string && d.monthKey.size() == 7 &&
+               d.date is string && d.date.size() == 10 &&
+               d.dayName is string && d.dayName.size() >= 1 && d.dayName.size() <= 30 &&
+               (d.otHours is int || d.otHours is float) && d.otHours >= 0 && d.otHours <= 24 &&
+               d.otAmount is int && d.otAmount >= 0 &&
+               d.jhukiAmount is int && d.jhukiAmount >= 0 &&
+               d.nightAmount is int && d.nightAmount >= 0 &&
+               d.tiffinAmount is int && d.tiffinAmount >= 0 &&
+               d.bonusAmount is int && d.bonusAmount >= 0 &&
+               d.lunchAmount is int && d.lunchAmount >= 0 &&
+               (!('note' in d) || (d.note is string && d.note.size() <= 200)) &&
+               d.createdAt is timestamp && d.createdAt <= request.time &&
+               d.updatedAt is timestamp && d.updatedAt <= request.time;
+      }
+
+      allow get, delete: if request.auth != null && request.auth.uid == userId && entryId.size() <= 128;
+      allow list: if request.auth != null && request.auth.uid == userId;
+
+      allow create: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       entryId.size() <= 128 &&
+                       request.resource.data.keys().hasAll([
+                         'userId', 'monthKey', 'date', 'dayName',
+                         'otHours', 'otAmount', 'jhukiAmount', 'nightAmount',
+                         'tiffinAmount', 'bonusAmount', 'lunchAmount',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       request.resource.data.keys().hasOnly([
+                         'userId', 'monthKey', 'date', 'dayName',
+                         'otHours', 'otAmount', 'jhukiAmount', 'nightAmount',
+                         'tiffinAmount', 'bonusAmount', 'lunchAmount', 'note',
+                         'createdAt', 'updatedAt'
+                       ]) &&
+                       isValidOvertimeEntry(request.resource.data);
+
+      allow update: if request.auth != null &&
+                       request.auth.uid == userId &&
+                       entryId.size() <= 128 &&
+                       isValidOvertimeEntry(request.resource.data) &&
+                       request.resource.data.userId == resource.data.userId &&
+                       request.resource.data.createdAt == resource.data.createdAt &&
+                       request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+                         'monthKey', 'date', 'dayName',
+                         'otHours', 'otAmount', 'jhukiAmount', 'nightAmount',
+                         'tiffinAmount', 'bonusAmount', 'lunchAmount', 'note',
+                         'updatedAt'
+                       ]);
+    }
+  }
+}

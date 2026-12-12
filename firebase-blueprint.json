@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "MonthConfig": {
+      "title": "MonthConfig",
+      "description": "Monthly salary base configuration, employee slip details, and allowance rates for a given month.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "monthKey": { "type": "string", "description": "Month identifier in YYYY-MM format." },
+        "baseSalary": { "type": "integer", "description": "Monthly basic/base salary in BDT." },
+        "employeeName": { "type": "string", "description": "Optional employee name for monthly PDF payslip." },
+        "designation": { "type": "string", "description": "Optional employee designation for monthly PDF payslip." },
+        "offDayOfWeek": { "type": "integer", "description": "Optional weekly off day (1=Sun..7=Sat, 0=None)." },
+        "otRate": { "type": "integer", "description": "Overtime hourly rate in BDT (default 107)." },
+        "jhukiRate": { "type": "integer", "description": "Iron Jhuki daily allowance in BDT (default 35)." },
+        "nightRate": { "type": "integer", "description": "Night bill allowance in BDT (default 180)." },
+        "tiffinRate": { "type": "integer", "description": "Tiffin bill allowance in BDT (default 60)." },
+        "bonusRate": { "type": "integer", "description": "Attendance bonus amount in BDT (default 850)." },
+        "lunchRate": { "type": "integer", "description": "Lunch bill allowance in BDT (default 700)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "baseSalary",
+        "otRate",
+        "jhukiRate",
+        "nightRate",
+        "tiffinRate",
+        "bonusRate",
+        "lunchRate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OvertimeEntry": {
+      "title": "OvertimeEntry",
+      "description": "Daily overtime hours and allowance log entry for an authenticated worker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "monthKey": { "type": "string", "description": "Month key derived from entry date (YYYY-MM)." },
+        "date": { "type": "string", "description": "Entry date in YYYY-MM-DD format." },
+        "dayName": { "type": "string", "description": "Bengali weekday name." },
+        "otHours": { "type": "number", "description": "Overtime hours worked on this date." },
+        "otAmount": { "type": "integer", "description": "Calculated overtime pay in BDT." },
+        "jhukiAmount": { "type": "integer", "description": "Iron Jhuki allowance in BDT (0 or rate)." },
+        "nightAmount": { "type": "integer", "description": "Night bill in BDT (0 or rate)." },
+        "tiffinAmount": { "type": "integer", "description": "Tiffin bill in BDT (0 or rate)." },
+        "bonusAmount": { "type": "integer", "description": "Attendance bonus in BDT (0 or rate)." },
+        "lunchAmount": { "type": "integer", "description": "Lunch bill in BDT (0 or rate)." },
+        "note": { "type": "string", "description": "Optional note for the day." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on create." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update." }
+      },
+      "required": [
+        "userId",
+        "monthKey",
+        "date",
+        "dayName",
+        "otHours",
+        "otAmount",
+        "jhukiAmount",
+        "nightAmount",
+        "tiffinAmount",
+        "bonusAmount",
+        "lunchAmount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/monthConfigs/{monthKey}": {
+      "schema": { "$ref": "#/entities/MonthConfig" },
+      "description": "Stores monthly base salary, payslip profile details, and allowance rates per user and month."
+    },
+    "/users/{userId}/overtimeEntries/{entryId}": {
+      "schema": { "$ref": "#/entities/OvertimeEntry" },
+      "description": "Stores daily overtime and allowance entries scoped per authenticated user."
+    }
+  }
+}

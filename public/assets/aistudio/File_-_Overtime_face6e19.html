@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overtime</title>
+<style>
+body{font-family:Hind Siliguri,Arial;background:#111;color:#fff;padding:12px}
+h2{text-align:center;color:#FFD700}
+.box{background:#1e1e1e;padding:12px;border-radius:12px;margin-bottom:12px}
+label{display:block;margin-top:10px;font-size:15px}
+input[type="number"],input[type="date"],input[type="month"],input[type="text"]{width:100%;padding:10px;margin-top:4px;border-radius:8px;border:none;background:#333;color:#fff;font-size:16px;box-sizing:border-box}
+.check{display:flex;align-items:center;gap:10px;background:#2a2a2a;padding:10px;border-radius:8px;margin-top:8px}
+.check input{width:22px;height:22px}
+.check span{flex:1}
+.check b{color:#FFD700}
+button{width:100%;padding:12px;background:#FFD700;color:#000;font-weight:bold;border:none;border-radius:10px;margin-top:12px;font-size:16px}
+table{width:100%;border-collapse:collapse;font-size:12px;margin-top:10px}
+th,td{border:1px solid #444;padding:6px;text-align:center}
+th{color:#FFD700}
+.total{background:#FFD700;color:#000;padding:14px;border-radius:12px;text-align:center;font-size:21px;font-weight:bold;margin-top:12px}
+.del{background:red;color:#fff;padding:4px 8px;border-radius:6px;border:none}
+.edit{background:#00bfff;color:#fff;padding:4px 8px;border-radius:6px;border:none;margin-right:4px}
+.small{font-size:12px;color:#aaa}
+</style>
+</head>
+<body>
+<h2>⏰ Overtime</h2>
+<div class="box">
+<label>মূল বেতন (টাকা)</label>
+<input type="number" id="basic" placeholder="যেমন: 15000" oninput="calc()">
+<label>মাস</label>
+<input type="month" id="month">
+<div class="small">ফিক্সড রেট: ওভার ১০৭ / ঝুঁকি ৩৫ / নাইট ১৮০ / টিফিন ৬০ / হাজিরা বোনাস ৮৫০ / লাঞ্চ ৭০০</div>
+</div>
+<div class="box" id="formBox">
+<label>তারিখ</label>
+<input type="date" id="date" onchange="setBar()">
+<label>বার</label>
+<input type="text" id="bar" readonly placeholder="তারিখ দিলে বার আসবে">
+<label>ওভার টাইম (ঘন্টা)</label>
+<input type="number" id="otHour" placeholder="যেমন: 3">
+<div class="small" id="otPreview">ওভার টাইম টাকা: 0 টাকা</div>
+<div class="check"><input type="checkbox" id="chkJhuki"><span>আয়রন ঝুঁকি</span><b>৩৫ ৳</b></div>
+<div class="check"><input type="checkbox" id="chkNight"><span>নাইট বিল</span><b>১৮০ ৳</b></div>
+<div class="check"><input type="checkbox" id="chkTiffin"><span>টিফিন বিল</span><b>৬০ ৳</b></div>
+<div class="check"><input type="checkbox" id="chkBonus"><span>হাজিরা বোনাস</span><b>৮৫০ ৳</b></div>
+<div class="check"><input type="checkbox" id="chkLunch"><span>লাঞ্চ বিল</span><b>৭০০ ৳</b></div>
+<button onclick="addRow()" id="addBtn">+ যোগ করো</button>
+</div>
+<table>
+<thead><tr><th>তারিখ</th><th>বার</th><th>ওভার</th><th>ঝুঁকি</th><th>নাইট</th><th>টিফিন</th><th>বোনাস</th><th>লাঞ্চ</th><th></th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+<div class="total" id="total">মোট বেতন: ০ টাকা</div>
+<button onclick="clearAll()" style="background:#444;color:#fff">সব মুছে ফেলো</button>
+<script>
+let data = JSON.parse(localStorage.getItem('salaryData')||'[]');
+let editIndex = -1;
+document.getElementById('basic').value = localStorage.getItem('basic')||'';
+const OT=107, JHUKI=35, NIGHT=180, TIFFIN=60, BONUS=850, LUNCH=700;
+document.getElementById('otHour').addEventListener('input',()=>{
+let h=+document.getElementById('otHour').value||0;
+document.getElementById('otPreview').innerText='ওভার টাইম টাকা: '+(h*OT)+' টাকা';
+});
+function setBar(){
+let d=document.getElementById('date').value;
+if(!d) return;
+let days=['রবিবার','সোমবার','মঙ্গলবার','বুধবার','বৃহস্পতিবার','শুক্রবার','শনিবার'];
+document.getElementById('bar').value=days[new Date(d).getDay()];
+}
+function addRow(){
+let hour=+document.getElementById('otHour').value||0;
+let row={ date:document.getElementById('date').value, bar:document.getElementById('bar').value, ot:hour*OT, otHour:hour, jhuki:document.getElementById('chkJhuki').checked?JHUKI:0, night:document.getElementById('chkNight').checked?NIGHT:0, tiffin:document.getElementById('chkTiffin').checked?TIFFIN:0, bonus:document.getElementById('chkBonus').checked?BONUS:0, lunch:document.getElementById('chkLunch').checked?LUNCH:0, };
+if(!row.date){alert('তারিখ দাও');return;}
+if(editIndex>=0){ data[editIndex]=row; editIndex=-1; document.getElementById('addBtn').innerText='+ যোগ করো'; }
+else { data.push(row); }
+save(); render();
+document.getElementById('otHour').value='';
+['chkJhuki','chkNight','chkTiffin','chkBonus','chkLunch'].forEach(id=>document.getElementById(id).checked=false);
+document.getElementById('otPreview').innerText='ওভার টাইম টাকা: 0 টাকা';
+}
+function editRow(i){
+let r=data[i];
+editIndex=i;
+document.getElementById('date').value=r.date;
+document.getElementById('bar').value=r.bar;
+document.getElementById('otHour').value=r.otHour;
+document.getElementById('chkJhuki').checked=r.jhuki>0;
+document.getElementById('chkNight').checked=r.night>0;
+document.getElementById('chkTiffin').checked=r.tiffin>0;
+document.getElementById('chkBonus').checked=r.bonus>0;
+document.getElementById('chkLunch').checked=r.lunch>0;
+document.getElementById('otPreview').innerText='ওভার টাইম টাকা: '+r.ot+' টাকা';
+document.getElementById('addBtn').innerText='✅ ঠিক করে সেভ করো';
+document.getElementById('formBox').scrollIntoView({behavior:'smooth'});
+}
+function render(){
+let html='';
+data.forEach((r,i)=>{
+html+=`<tr><td>${r.date}</td><td>${r.bar}</td><td>${r.otHour}ঘন্টা<br>${r.ot}৳</td><td>${r.jhuki}</td><td>${r.night}</td><td>${r.tiffin}</td><td>${r.bonus}</td><td>${r.lunch}</td><td><button class="edit" onclick="editRow(${i})">Edit</button><button class="del" onclick="del(${i})">X</button></td></tr>`;
+});
+document.getElementById('list').innerHTML=html;
+calc();
+}
+function calc(){
+let basic=+document.getElementById('basic').value||0;
+localStorage.setItem('basic',basic);
+let sum=basic;
+data.forEach(r=>{ sum+=r.ot+r.jhuki+r.night+r.tiffin+r.bonus+r.lunch; });
+document.getElementById('total').innerText='মোট বেতন: '+sum+' টাকা';
+}
+function del(i){ data.splice(i,1); save(); render(); }
+function save(){ localStorage.setItem('salaryData',JSON.stringify(data)); }
+function clearAll(){ if(confirm('সব মুছবো?')){ data=[]; save(); render(); } }
+render();
+</script>
+</body>
+</htmo
