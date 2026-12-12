@@ -67,7 +67,7 @@ object PayslipPdfGenerator {
                         PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
                     )
                     canvas = page.canvas
-                    y = MARGIN + 1i f
+                    y = MARGIN + 1f
                 }
 
                 y = drawEntriesSectionHeader(canvas, y, boldTypeface)
